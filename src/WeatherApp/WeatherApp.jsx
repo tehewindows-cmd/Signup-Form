@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 
 async function GetWeatherData(city) {
 
@@ -26,8 +26,7 @@ function WeatherApp() {
     const [status, setStatus] = useState("idle");
     const [errorMessage, setErrorMessage] = useState("");
 
-    async function handleSubmit(e) {
-        e.preventDefault();
+    async function handleSubmit() {
 
         if(!cityInput) {
             setStatus("error")
@@ -52,7 +51,7 @@ function WeatherApp() {
         const {
             name: city,
             main: { temp, humidity },
-            weather: [{ description, id }],
+            weather: [{ id }],
             wind: { speed }
         } = data;
 
@@ -92,13 +91,13 @@ function WeatherApp() {
 
     return (
         <>
-            <div className="Card">
+            <div className="card">
                 <div className="weather-box">
                     <button type="submit" onClick={handleSubmit}>
                         <i className="fa-solid fa-magnifying-glass"></i>
                     </button>
                     <input type="text" value={cityInput} className="cityInput" placeholder="نام شهر را وارد کنید" dir="auto"
-                            onChange={(e) => setCityInput(e.target.value)}/>
+                           onChange={(e) => setCityInput(e.target.value)}/>
                 </div>
 
                 {status === "loading" && <div className="spinner"></div>}
@@ -112,13 +111,13 @@ function WeatherApp() {
                         <h1 className="cityDisplay">{weather.city}</h1>
                         <div className="flex-box">
                                 <i class="fa-solid fa-water"></i>
-                                <p className="humidityDisplay">{weather.humidity}%
-                                    <br /><p>رطوبت</p>
+                                <p className="humidityDisplay">{weather.humidity}%<br />
+                                    <p>رطوبت</p>
                                 </p>
 
                             <i class="fa-solid fa-wind"></i>
-                            <p className="windDisplay">{weather.wind} km/h
-                                <br /><p>سرعت باد</p>
+                            <p className="windDisplay">{weather.wind} km/h<br />
+                                <p>سرعت باد</p>
                             </p>
                         </div>
                     </>}

@@ -106,11 +106,36 @@ function FormFa() {
         }, 4000);
     }
 
+    async function handleSubmit(e) {
+        e.preventDefault();
+
+        try {
+            const response = await fetch("http://localhost:3000/signup", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    phone: currentPhone,
+                    email: currentEmail,
+                    password: currentPass
+                })
+            });
+
+            const data = await response.text();
+
+            console.log(data);
+            showToast("🎉 ✓ ثبت نام با موفقیت انجام شد");
+        }
+        catch(error) {
+            console.error(error);
+            showToast("❌ خطایی در ارسال اطلاعات رخ داد");
+        }
+    }
+
     return (
         <div className="card">
-            <form method="POST" className="card-body" noValidate onSubmit={(e) => {
-                  e.preventDefault();
-                  showToast("🎉 ✓ثبت نام با موفقیت انجام شد")}}>
+            <form method="POST" className="card-body" noValidate onSubmit={handleSubmit}>
                     
                 <h1 className="card-header">ثبت نام</h1>
 

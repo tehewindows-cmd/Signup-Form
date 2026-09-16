@@ -9,19 +9,25 @@
             align-items: center;
         }
 
-        .spinner {
-            justify-self: center;
-            inline-size: 50px;
-            block-size: 50px;
-            border: 6px solid hsla(0, 0%, 0%, 0.7);
-            border-top: 6px solid hsla(0, 0%, 100%, 0.9);
-            border-radius: 50%;
-            margin: 30px;
-            animation: spin 1s linear infinite;
+        .card {
+            margin-block-start: 50px;
+            background: linear-gradient(130deg, hsl(169, 87%, 48%), hsl(209, 86%, 46%));
+            padding: 50px;
+            max-inline-size: 350px;
+            box-shadow: 2px 2px 15px hsla(0, 0%, 0%, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 20px;
+            transition: box-shadow 0.3s ease;
+
+            @media(width < 550px) {
+                max-inline-size: 300px;
+                transition: 0.3s ease;
+            }
         }
-        @keyframes spin {
-            from {transform: rotate(0deg);}
-            to {transform: rotate(360deg);}
+        .card:hover {
+            box-shadow: 2px 2px 15px hsla(0, 0%, 0%, 0.7);
         }
 
         .weather-box {
@@ -52,7 +58,7 @@
             border: none;
             inline-size: 50px;
             block-size: 50px;
-            border-radius: 50px;
+            border-radius: 50%;
             box-shadow: 0 0 5px hsla(0, 0%, 0%, 0.5);
             background-color: hsl(0, 0%, 100%);
             color: hsla(0, 0%, 0%, 0.5);
@@ -63,25 +69,19 @@
             background-color: hsl(0, 0%, 95%);
         }
 
-        .Card {
-            margin-block-start: 50px;
-            background: linear-gradient(130deg, hsl(169, 87%, 48%), hsl(209, 86%, 46%));
-            padding: 50px;
-            max-inline-size: 350px;
-            box-shadow: 2px 2px 15px hsla(0, 0%, 0%, 0.5);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            border-radius: 20px;
-            transition: box-shadow 0.3s ease;
-
-            @media(width < 550px) {
-                max-inline-size: 300px;
-                transition: 0.3s ease;
-            }
+        .spinner {
+            justify-self: center;
+            inline-size: 50px;
+            block-size: 50px;
+            border: 6px solid hsla(0, 0%, 0%, 0.7);
+            border-top: 6px solid hsla(0, 0%, 100%, 0.9);
+            border-radius: 50%;
+            margin: 30px;
+            animation: spin 1s linear infinite;
         }
-        .Card:hover {
-            box-shadow: 2px 2px 15px hsla(0, 0%, 0%, 0.7);
+        @keyframes spin {
+            from {transform: rotate(0deg);}
+            to {transform: rotate(360deg);}
         }
 
         .weatherEmoji {
@@ -117,6 +117,7 @@
                 transition: 0.3s ease;
             }
         }
+
         .humidityDisplay {
             transform: translateY(5px);
             margin-inline: 10px 50px;
@@ -133,6 +134,6 @@
 
         .errorDisplay {
             margin-block-start: 50px;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             color: hsl(0, 80%, 20%);
         }
