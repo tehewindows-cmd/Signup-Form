@@ -122,10 +122,13 @@ function FormFa() {
                 })
             });
 
-            const data = await response.text();
+            const data = await response.json();
 
-            console.log(data);
-            showToast("🎉 ✓ ثبت نام با موفقیت انجام شد");
+            if (!response.ok) {
+                showToast("❌ " + data.message);
+                return;
+            }
+            showToast("🎉 ✓ " + data.message)
         }
         catch(error) {
             console.error(error);
