@@ -15,6 +15,7 @@ function FormFa() {
     const [showPass, setShowPass] = useState(false);
     const [collapseRules, setCollapseRules] = useState(false);
     const [disableButt, setDisableButt] = useState(true);
+    const [loading, setLoading] = useState(false);
     const [toasts, setToasts] = useState([]);
 
     const [passValid, setPassValid] = useState({
@@ -109,6 +110,9 @@ function FormFa() {
     async function handleSubmit(e) {
         e.preventDefault();
 
+        if (loading) return;
+        setLoading(true);
+
         try {
             const response = await fetch(`${import.meta.env.VITE_API_URL}/signup`, {
                 method: "POST",
@@ -133,6 +137,9 @@ function FormFa() {
         catch(error) {
             console.error(error);
             showToast("❌ خطایی در ارسال اطلاعات رخ داد");
+        }
+        finally {
+            setLoading(false);
         }
     }
 
@@ -181,7 +188,9 @@ function FormFa() {
                    e.preventDefault();
                    showToast("📧 !لینک بازیابی رمز عبور ارسال شد")}}>رمز عبور را فراموش کرده‌اید؟</a>
 
-                <button type="submit" className="submitBtn" disabled={disableButt}>تایید</button>
+                <button type="submit" className="submitBtn" disabled={disableButt || loading}>
+                    {loading ? <span className="spinner"></span> : "تایید"}
+                </button>
 
                 <p>حساب کاربری دارید؟
                     <a href="#" className="signup" onClick={(e) => {
